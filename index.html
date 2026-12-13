@@ -10,8 +10,9 @@
     <script src="main.js" defer></script>
 </head>
 <body>
+<main>
 <h1>Game of Life</h1>
-<p class="hint">Click or drag over the cells to bring them to life, then press Start. The field wraps around at the edges.</p>
+<p class="hint" id="hint" aria-live="polite">Click or drag over the cells to bring them to life, then press Start. The field wraps around at the edges.</p>
 
 <div class="controls">
     <button id="start" type="button">Start</button>
@@ -25,5 +26,6 @@
 
 <div id="grid"></div>
 <p class="source-link"><a href="https://github.com/DubnovAlexey/game-of-life-main" target="_blank" rel="noopener noreferrer">Source code on GitHub</a></p>
+</main>
 </body>
 </html>

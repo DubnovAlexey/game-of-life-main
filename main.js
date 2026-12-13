@@ -97,8 +97,23 @@ function delay() {
     return 1050 - speed * 100; // от 950 до 50 мс
 }
 
+// Подсказка над полем: Start на пустом поле не молчит, а говорит, что сделать
+const hint = document.getElementById('hint');
+const HINT_TEXT = hint.textContent;
+const EMPTY_TEXT = 'The field is empty: draw a few cells or press Random, then press Start.';
+
+function showHint(empty) {
+    hint.textContent = empty ? EMPTY_TEXT : HINT_TEXT;
+    hint.classList.toggle('hint-warn', empty);
+}
+
 function start() {
-    if (timerId !== null || aliveCells.size === 0) return;
+    if (timerId !== null) return;
+    if (aliveCells.size === 0) {
+        showHint(true);
+        return;
+    }
+    showHint(false);
     timerId = setInterval(step, delay());
     document.getElementById('start').textContent = 'Pause';
 }
@@ -110,6 +125,7 @@ function stop() {
 }
 
 function randomize() {
+    showHint(false);
     const cells = new Set();
     for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
@@ -136,6 +152,7 @@ function handleCellPress(event) {
         return;
     }
     event.preventDefault(); // чтобы протягивание не выделяло текст
+    showHint(false);
     const key = keyOf(cell.dataset.row, cell.dataset.col);
     paintAlive = !aliveCells.has(key);
     isPainting = true;

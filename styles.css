@@ -14,6 +14,12 @@ h1 {
     color: #555;
 }
 
+/* Start на пустом поле: подсказка становится заметной */
+.hint-warn {
+    color: #8a1c1c;
+    font-weight: 600;
+}
+
 .controls {
     display: flex;
     flex-wrap: wrap;
